@@ -63,9 +63,9 @@ flowchart LR
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env            # add your key and model names
-python rag.py ingest       # build the index from docs/
-python evaluate.py retrieval   # evaluate retrieval
-python agent_graph.py        # chat with the agent in the terminal
+python rag.py ingest            # build the index from docs/
+python evaluate.py retrieval    # evaluate retrieval
+python agent_graph.py           # chat with the agent in the terminal
 uvicorn app:app --reload        # API: open http://127.0.0.1:8000/docs
 ```
 
