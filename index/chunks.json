@@ -1,0 +1,334 @@
+{
+  "embed_model": "gemini-embedding-001",
+  "chunks": [
+    {
+      "id": 0,
+      "source": "cnsa_suite.md",
+      "title": "CNSA Suite Requirements",
+      "section": "What CNSA is",
+      "text": "CNSA Suite Requirements > What CNSA is\nThe Commercial National Security Algorithm (CNSA) Suite is the set of algorithms the US National Security Agency requires for protecting national security systems, including classified data. CNSA is stricter than FIPS: a product can be FIPS-compliant without meeting CNSA. CNSA mode is often enabled on top of FIPS mode."
+    },
+    {
+      "id": 1,
+      "source": "cnsa_suite.md",
+      "title": "CNSA Suite Requirements",
+      "section": "CNSA 1.0 algorithms",
+      "text": "CNSA Suite Requirements > CNSA 1.0 algorithms\n- Encryption: AES with 256-bit keys. AES-128 is not permitted.\n- Hashing: SHA-384. SHA-256 is not sufficient.\n- Digital signatures: ECDSA using curve P-384, or RSA with keys of 3072 bits or larger.\n- Key exchange: ECDH using curve P-384, or Diffie-Hellman or RSA with 3072-bit or larger keys."
+    },
+    {
+      "id": 2,
+      "source": "cnsa_suite.md",
+      "title": "CNSA Suite Requirements",
+      "section": "CNSA 2.0 and post-quantum",
+      "text": "CNSA Suite Requirements > CNSA 2.0 and post-quantum\nCNSA 2.0 adds quantum-resistant algorithms to protect against future quantum computers, such as ML-KEM for key establishment and ML-DSA for signatures, along with hash-based signatures for firmware and software signing. NSA has published a multi-year transition timeline, and firmware signing is among the first areas expected to move."
+    },
+    {
+      "id": 3,
+      "source": "cnsa_suite.md",
+      "title": "CNSA Suite Requirements",
+      "section": "Impact on management appliances",
+      "text": "CNSA Suite Requirements > Impact on management appliances\nEnabling CNSA mode restricts TLS cipher suites to those using AES-256-GCM, SHA-384 and P-384 key exchange. Certificates must use P-384 ECDSA or RSA 3072+ keys. Clients and integrations that cannot negotiate these suites will fail to connect, so test every integration before enabling CNSA mode."
+    },
+    {
+      "id": 4,
+      "source": "cnsa_suite.md",
+      "title": "CNSA Suite Requirements",
+      "section": "Quick reference",
+      "text": "CNSA Suite Requirements > Quick reference\n| Question | Answer |\n|---|---|\n| Is AES-128 allowed? | No. AES-256 is required. |\n| Is SHA-256 allowed? | No. SHA-384 is required. |\n| Is RSA 2048 allowed? | No. RSA 3072 or larger is required. |\n| Is ECDSA P-256 allowed? | No. P-384 is required. |"
+    },
+    {
+      "id": 5,
+      "source": "fips_mode.md",
+      "title": "FIPS 140-3 Mode",
+      "section": "What FIPS 140-3 is",
+      "text": "FIPS 140-3 Mode > What FIPS 140-3 is\nFIPS 140-3 is a US and Canadian government standard for cryptographic modules, the hardware or software components that perform encryption, hashing and key management. NIST runs the Cryptographic Module Validation Program (CMVP). Accredited laboratories test a module, and NIST issues a validation certificate. FIPS 140-3 replaced FIPS 140-2 and aligns with the international standard ISO/IEC 19790."
+    },
+    {
+      "id": 6,
+      "source": "fips_mode.md",
+      "title": "FIPS 140-3 Mode",
+      "section": "What FIPS 140-3 is",
+      "text": "FIPS 140-3 Mode > What FIPS 140-3 is\nFIPS 140-3 is a US and Canadian government standard for cryptographic modules, the hardware or software components that perform encryption, hashing and key management. NIST runs the Cryptographic Module Validation Program (CMVP). Accredited laboratories test a module, and NIST issues a validation certificate. FIPS 140-3 replaced FIPS 140-2 and aligns with the international standard ISO/IEC 19790.\nUS federal agencies and many regulated industries must use FIPS-validated cryptography."
+    },
+    {
+      "id": 7,
+      "source": "fips_mode.md",
+      "title": "FIPS 140-3 Mode",
+      "section": "What FIPS mode changes",
+      "text": "FIPS 140-3 Mode > What FIPS mode changes\nEnabling FIPS mode on an appliance restricts it to its validated cryptographic module and approved algorithms only:\n- Weak or non-approved algorithms are disabled, including MD5 hashing, RC4 and DES/3DES.\n- TLS versions older than 1.2 are disabled.\n- Only approved key sizes are allowed, for example RSA keys of at least 2048 bits."
+    },
+    {
+      "id": 8,
+      "source": "fips_mode.md",
+      "title": "FIPS 140-3 Mode",
+      "section": "What FIPS mode changes",
+      "text": "FIPS 140-3 Mode > What FIPS mode changes\n- Only approved key sizes are allowed, for example RSA keys of at least 2048 bits.\n- The cryptographic module runs self-tests at startup. If a self-test fails, the module refuses to operate."
+    },
+    {
+      "id": 9,
+      "source": "fips_mode.md",
+      "title": "FIPS 140-3 Mode",
+      "section": "Enabling FIPS mode",
+      "text": "FIPS 140-3 Mode > Enabling FIPS mode\n1. Back up the appliance configuration.\n2. Check integrations first: external systems connecting with old TLS versions or weak ciphers will stop working.\n3. Enable FIPS mode from the security settings. The appliance restarts and usually resets certain security settings and certificates.\n4. Regenerate or re-import certificates using approved key types and sizes."
+    },
+    {
+      "id": 10,
+      "source": "fips_mode.md",
+      "title": "FIPS 140-3 Mode",
+      "section": "Enabling FIPS mode",
+      "text": "FIPS 140-3 Mode > Enabling FIPS mode\n4. Regenerate or re-import certificates using approved key types and sizes.\n5. Verify that all integrations reconnect successfully."
+    },
+    {
+      "id": 11,
+      "source": "fips_mode.md",
+      "title": "FIPS 140-3 Mode",
+      "section": "Common issues",
+      "text": "FIPS 140-3 Mode > Common issues\nClients that only support TLS 1.0 or 1.1 can no longer connect. Certificates signed with SHA-1 or using small RSA keys are rejected. Plan these updates before enabling FIPS mode in production."
+    },
+    {
+      "id": 12,
+      "source": "firmware_management.md",
+      "title": "Firmware Management",
+      "section": "Why baselines matter",
+      "text": "Firmware Management > Why baselines matter\nFirmware runs below the operating system in the BIOS/UEFI, the management processor, storage controllers, NICs and drives. Running different firmware versions across a fleet causes hard-to-debug inconsistencies and can leave known vulnerabilities unpatched. Define a firmware baseline: a tested set of versions that every server of a given model should run."
+    },
+    {
+      "id": 13,
+      "source": "firmware_management.md",
+      "title": "Firmware Management",
+      "section": "Applying a baseline",
+      "text": "Firmware Management > Applying a baseline\nApply baselines through a server profile template rather than updating servers one by one. The template references the baseline, and every server profile created from it inherits the same firmware. Compliance views then show which servers have drifted from the baseline.\n\nSchedule updates in a maintenance window. Some components update online, but many require a reboot to activate."
+    },
+    {
+      "id": 14,
+      "source": "firmware_management.md",
+      "title": "Firmware Management",
+      "section": "Checking compliance",
+      "text": "Firmware Management > Checking compliance\nCompare each server's installed versions with the latest approved baseline. A server below the baseline should be scheduled for an update. Do not jump to a version that has not been tested and approved for the baseline, even if it is newer."
+    },
+    {
+      "id": 15,
+      "source": "firmware_management.md",
+      "title": "Firmware Management",
+      "section": "Failed updates",
+      "text": "Firmware Management > Failed updates\nIf a firmware flash fails with a signature verification error, the image is corrupted or has been tampered with. Servers only accept firmware signed by the vendor, which protects against malicious images. Do not retry with the same file. Download the image again from the official source and verify its checksum."
+    },
+    {
+      "id": 16,
+      "source": "firmware_management.md",
+      "title": "Firmware Management",
+      "section": "Failed updates",
+      "text": "Firmware Management > Failed updates\nIf a firmware flash fails with a signature verification error, the image is corrupted or has been tampered with. Servers only accept firmware signed by the vendor, which protects against malicious images. Do not retry with the same file. Download the image again from the official source and verify its checksum.\nIf an update is interrupted by a power loss, the component may fall back to a recovery or backup image. Check the component status in the iLO before retrying."
+    },
+    {
+      "id": 17,
+      "source": "firmware_management.md",
+      "title": "Firmware Management",
+      "section": "Rollback",
+      "text": "Firmware Management > Rollback\nKeep the previous baseline available. If a new firmware version causes problems, roll back to the previous approved version and report the issue to the vendor."
+    },
+    {
+      "id": 18,
+      "source": "ilo_security.md",
+      "title": "Management Processor (iLO) Security",
+      "section": "What the iLO is",
+      "text": "Management Processor (iLO) Security > What the iLO is\nThe iLO is a management processor (BMC) built into the server. It provides out-of-band management: administrators can power the server on and off, open a remote console, mount virtual media and read hardware logs even when the operating system is down or the server is powered off. Because it controls the hardware directly, a compromised iLO is a serious risk."
+    },
+    {
+      "id": 19,
+      "source": "ilo_security.md",
+      "title": "Management Processor (iLO) Security",
+      "section": "Network isolation",
+      "text": "Management Processor (iLO) Security > Network isolation\nConnect the iLO's dedicated management port to an isolated management network, never to the production or public network. Restrict access with firewall rules so only management stations and appliances can reach it."
+    },
+    {
+      "id": 20,
+      "source": "ilo_security.md",
+      "title": "Management Processor (iLO) Security",
+      "section": "Accounts and authentication",
+      "text": "Management Processor (iLO) Security > Accounts and authentication\n- Change the default administrator password immediately.\n- Create individual named accounts instead of sharing one admin login, so actions are traceable.\n- Prefer directory authentication (LDAP or Active Directory) and enable two-factor authentication where available.\n- Give each account the minimum privileges it needs."
+    },
+    {
+      "id": 21,
+      "source": "ilo_security.md",
+      "title": "Management Processor (iLO) Security",
+      "section": "Login failures",
+      "text": "Management Processor (iLO) Security > Login failures\nRepeated login failures from the same IP address may indicate a brute-force attack. Review the iLO security log, identify the source address, and block it at the firewall if it is not a known management station. Check whether the targeted account is locked out, and investigate any successful login that follows a burst of failures."
+    },
+    {
+      "id": 22,
+      "source": "ilo_security.md",
+      "title": "Management Processor (iLO) Security",
+      "section": "Event log",
+      "text": "Management Processor (iLO) Security > Event log\nThe iLO keeps an event log of hardware and security events. An \"Event log cleared\" entry should always be investigated: clearing logs can hide evidence of an attack. Forward iLO logs to a central syslog or SIEM system so they are preserved even if the local log is cleared."
+    },
+    {
+      "id": 23,
+      "source": "ilo_security.md",
+      "title": "Management Processor (iLO) Security",
+      "section": "Firmware",
+      "text": "Management Processor (iLO) Security > Firmware\nKeep the iLO firmware current. Security fixes for the management processor are released regularly, and older versions may have known vulnerabilities."
+    },
+    {
+      "id": 24,
+      "source": "memory_errors.md",
+      "title": "Memory (DIMM) Error Handling",
+      "section": "Correctable errors",
+      "text": "Memory (DIMM) Error Handling > Correctable errors\nECC memory detects and corrects single-bit errors automatically, so the server keeps running and no data is lost. A few correctable errors are normal over a server's lifetime. When the count for one DIMM crosses the firmware threshold within a time window, the iLO logs \"Correctable Memory Error threshold exceeded\" and identifies the processor and DIMM slot."
+    },
+    {
+      "id": 25,
+      "source": "memory_errors.md",
+      "title": "Memory (DIMM) Error Handling",
+      "section": "Correctable errors",
+      "text": "Memory (DIMM) Error Handling > Correctable errors\nECC memory detects and corrects single-bit errors automatically, so the server keeps running and no data is lost. A few correctable errors are normal over a server's lifetime. When the count for one DIMM crosses the firmware threshold within a time window, the iLO logs \"Correctable Memory Error threshold exceeded\" and identifies the processor and DIMM slot.\nCrossing the threshold means the DIMM is degrading. Treat it as medium severity: schedule a replacement at the next maintenance window. Do not ignore it, because degrading DIMMs often progress to uncorrectable errors."
+    },
+    {
+      "id": 26,
+      "source": "memory_errors.md",
+      "title": "Memory (DIMM) Error Handling",
+      "section": "Uncorrectable errors",
+      "text": "Memory (DIMM) Error Handling > Uncorrectable errors\nAn uncorrectable error is a multi-bit error that ECC cannot fix. To prevent silent data corruption, the system halts or reboots immediately. The iLO logs \"Uncorrectable Memory Error\" with the processor and DIMM slot. This is critical severity.\n\nBefore powering the server back on, replace the reported DIMM. Running a server after an uncorrectable error risks repeated crashes and corrupted data."
+    },
+    {
+      "id": 27,
+      "source": "memory_errors.md",
+      "title": "Memory (DIMM) Error Handling",
+      "section": "Replacement procedure",
+      "text": "Memory (DIMM) Error Handling > Replacement procedure\n1. Power off the server and disconnect all power cords. DIMMs are not hot-pluggable.\n2. Wear an anti-static wrist strap.\n3. Locate the slot using the label on the inside of the access panel (for example Processor 1, DIMM 3).\n4. Open the slot latches, remove the DIMM, and insert a replacement of the same type, speed and capacity."
+    },
+    {
+      "id": 28,
+      "source": "memory_errors.md",
+      "title": "Memory (DIMM) Error Handling",
+      "section": "Replacement procedure",
+      "text": "Memory (DIMM) Error Handling > Replacement procedure\n4. Open the slot latches, remove the DIMM, and insert a replacement of the same type, speed and capacity.\n5. Power on and confirm in the iLO that the full memory capacity is detected and no new errors appear."
+    },
+    {
+      "id": 29,
+      "source": "memory_errors.md",
+      "title": "Memory (DIMM) Error Handling",
+      "section": "Population rules",
+      "text": "Memory (DIMM) Error Handling > Population rules\nInstall DIMMs in the slot order defined for the platform and keep both processors balanced. Unbalanced memory population reduces performance and can trigger POST warnings."
+    },
+    {
+      "id": 30,
+      "source": "psu_runbook.md",
+      "title": "Power Supply (PSU) Runbook",
+      "section": "Overview",
+      "text": "Power Supply (PSU) Runbook > Overview\nRack and blade servers ship with two hot-pluggable power supplies in a redundant configuration. With both PSUs healthy, either one can carry the full load. The management processor (iLO) reports PSU status, input power and redundancy state, and raises an event when either changes."
+    },
+    {
+      "id": 31,
+      "source": "psu_runbook.md",
+      "title": "Power Supply (PSU) Runbook",
+      "section": "Symptoms",
+      "text": "Power Supply (PSU) Runbook > Symptoms\nTypical log messages include \"Power Supply 2 failed\", \"PSU1 FAULT: input power lost\" and \"power supply redundancy lost\". The front health LED turns amber, and the server keeps running on the remaining supply. If the second PSU also fails, the server powers off immediately with no graceful shutdown."
+    },
+    {
+      "id": 32,
+      "source": "psu_runbook.md",
+      "title": "Power Supply (PSU) Runbook",
+      "section": "Diagnosis",
+      "text": "Power Supply (PSU) Runbook > Diagnosis\n1. Check the PSU status LED on the rear of the unit. Green means OK; amber or off means a fault or no input power.\n2. Confirm the AC input: verify the power cord, the PDU outlet and the circuit breaker. Many \"PSU failed\" alerts are actually loss of input power.\n3. Review the iLO event log for repeated failures on the same bay, which suggests a bad PSU rather than a power-feed problem."
+    },
+    {
+      "id": 33,
+      "source": "psu_runbook.md",
+      "title": "Power Supply (PSU) Runbook",
+      "section": "Diagnosis",
+      "text": "Power Supply (PSU) Runbook > Diagnosis\n3. Review the iLO event log for repeated failures on the same bay, which suggests a bad PSU rather than a power-feed problem.\n4. Confirm the two PSUs are the same model and wattage. Mixed PSUs are not supported and can trigger redundancy warnings."
+    },
+    {
+      "id": 34,
+      "source": "psu_runbook.md",
+      "title": "Power Supply (PSU) Runbook",
+      "section": "Replacement procedure",
+      "text": "Power Supply (PSU) Runbook > Replacement procedure\n1. Confirm the remaining PSU is healthy before you touch the failed unit. Never remove the only working PSU.\n2. Disconnect the power cord from the failed PSU.\n3. Press the release latch and pull the PSU out of the bay. It is hot-pluggable, so the server stays online.\n4. Insert the replacement PSU until it clicks into place, then reconnect the power cord."
+    },
+    {
+      "id": 35,
+      "source": "psu_runbook.md",
+      "title": "Power Supply (PSU) Runbook",
+      "section": "Replacement procedure",
+      "text": "Power Supply (PSU) Runbook > Replacement procedure\n4. Insert the replacement PSU until it clicks into place, then reconnect the power cord.\n5. Wait about 30 seconds and confirm the LED is green and the iLO reports \"redundancy restored\"."
+    },
+    {
+      "id": 36,
+      "source": "psu_runbook.md",
+      "title": "Power Supply (PSU) Runbook",
+      "section": "Prevention",
+      "text": "Power Supply (PSU) Runbook > Prevention\nConnect each PSU to a separate PDU fed from a different power circuit, so a single circuit failure cannot take down both supplies."
+    },
+    {
+      "id": 37,
+      "source": "storage_raid.md",
+      "title": "Storage and RAID",
+      "section": "Predictive drive failure",
+      "text": "Storage and RAID > Predictive drive failure\nDrives report SMART health data to the storage controller. A \"predictive failure\" alert means SMART indicators (such as reallocated sectors) have crossed a threshold: the drive still works but is likely to fail soon. Replace it proactively during business hours. Drives in hot-plug bays can be replaced while the server is running, as long as the array has redundancy."
+    },
+    {
+      "id": 38,
+      "source": "storage_raid.md",
+      "title": "Storage and RAID",
+      "section": "Degraded logical drives",
+      "text": "Storage and RAID > Degraded logical drives\nIn a RAID 1, 5 or 6 array, a failed drive puts the logical drive into \"Degraded\" status. Data is still available, but redundancy is reduced. A RAID 5 array with one failed drive has no fault tolerance left: a second drive failure loses all data on the array. Replace the failed drive as soon as possible."
+    },
+    {
+      "id": 39,
+      "source": "storage_raid.md",
+      "title": "Storage and RAID",
+      "section": "Degraded logical drives",
+      "text": "Storage and RAID > Degraded logical drives\nIn a RAID 1, 5 or 6 array, a failed drive puts the logical drive into \"Degraded\" status. Data is still available, but redundancy is reduced. A RAID 5 array with one failed drive has no fault tolerance left: a second drive failure loses all data on the array. Replace the failed drive as soon as possible.\nAfter the replacement, the controller automatically rebuilds data onto the new drive. Performance is reduced during the rebuild, and large drives can take many hours. Do not remove any other drive until the rebuild completes and the logical drive shows \"OK\"."
+    },
+    {
+      "id": 40,
+      "source": "storage_raid.md",
+      "title": "Storage and RAID",
+      "section": "Controller cache battery",
+      "text": "Storage and RAID > Controller cache battery\nThe storage controller uses a battery- or capacitor-backed cache to make write-back caching safe during a power loss. If the battery charge is low or the battery has failed, the controller switches to write-through mode to protect data. Writes become noticeably slower. Replace the battery or energy pack if the warning persists after a full charge cycle."
+    },
+    {
+      "id": 41,
+      "source": "storage_raid.md",
+      "title": "Storage and RAID",
+      "section": "POST error 1792",
+      "text": "Storage and RAID > POST error 1792\nPOST error 1792 means the drive array reports an invalid configuration, often after drives were moved between bays or servers. Do not create a new array, because that can erase data. Return the drives to their original bays, or import the existing configuration from the controller utility."
+    },
+    {
+      "id": 42,
+      "source": "thermal_and_fans.md",
+      "title": "Thermal Management and Fans",
+      "section": "How cooling works",
+      "text": "Thermal Management and Fans > How cooling works\nServers use redundant, hot-pluggable fan modules. The iLO continuously reads temperature sensors (CPU, memory, ambient inlet, power supplies) and adjusts fan speed automatically. Higher temperatures mean faster, louder fans."
+    },
+    {
+      "id": 43,
+      "source": "thermal_and_fans.md",
+      "title": "Thermal Management and Fans",
+      "section": "Fan failures",
+      "text": "Thermal Management and Fans > Fan failures\n\"Fan 3 speed critical\" means a fan is spinning well below its required RPM, usually because of a failing motor or an obstruction. With redundant fans the server keeps running, but the remaining fans spin faster and temperatures rise. Fan modules are hot-pluggable: remove the failed module and insert the replacement without powering down. A \"Fan removed\" event followed by \"Fan inserted, status OK\" is the normal sequence during a replacement."
+    },
+    {
+      "id": 44,
+      "source": "thermal_and_fans.md",
+      "title": "Thermal Management and Fans",
+      "section": "Temperature thresholds",
+      "text": "Thermal Management and Fans > Temperature thresholds\nEach sensor has two thresholds.\n- Caution: the component is hotter than recommended. The iLO logs a warning and raises fan speed. Investigate promptly.\n- Critical: the component is at risk of damage. The server performs an automatic shutdown to protect the hardware.\n\nA thermal shutdown is critical severity. Do not simply power the server back on, because it will overheat again."
+    },
+    {
+      "id": 45,
+      "source": "thermal_and_fans.md",
+      "title": "Thermal Management and Fans",
+      "section": "Troubleshooting high temperatures",
+      "text": "Thermal Management and Fans > Troubleshooting high temperatures\n1. Check for failed or missing fans in the iLO.\n2. Check the inlet (ambient) temperature. Most servers are designed for inlet air of up to about 35C; hotter rooms cause widespread warnings.\n3. Make sure blanking panels fill empty drive bays and rack spaces. Gaps let hot air recirculate.\n4. Check that cables or objects are not blocking the airflow at the front or rear."
+    },
+    {
+      "id": 46,
+      "source": "thermal_and_fans.md",
+      "title": "Thermal Management and Fans",
+      "section": "Troubleshooting high temperatures",
+      "text": "Thermal Management and Fans > Troubleshooting high temperatures\n4. Check that cables or objects are not blocking the airflow at the front or rear.\n5. If a single CPU is hot while others are normal, the heatsink or thermal paste may need attention."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+openai
+pydantic
+python-dotenv
+numpy
+langgraph
+fastapi
+uvicorn[standard]

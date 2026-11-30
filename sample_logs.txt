@@ -1,0 +1,25 @@
+2026-11-23 03:12:45 srv-blade-07 iLO: Power Supply 2 failed, redundancy lost
+2026-11-23 03:15:02 srv-blade-03 iLO: PSU1 FAULT: input power lost (AC line disconnected)
+2026-11-23 03:40:18 srv-rack-11 iLO: Fan 3 speed critical, operating at 18% of required RPM
+2026-11-23 04:01:33 srv-rack-09 iLO: Temperature Sensor 02-CPU 1 exceeded caution threshold: 92C
+2026-11-23 04:05:10 srv-rack-09 iLO: System shutdown initiated due to critical thermal event on CPU 1
+2026-11-23 04:22:51 srv-db-02 iLO: Correctable Memory Error threshold exceeded (Processor 2, DIMM 7)
+2026-11-23 04:23:09 srv-db-02 iLO: Uncorrectable Memory Error detected, Processor 1, DIMM 3. System halted
+2026-11-23 05:10:44 srv-blade-12 iLO: Firmware update to version 2.95 completed successfully
+2026-11-23 05:12:30 srv-blade-14 iLO: Firmware flash failed: image signature verification error
+2026-11-23 05:30:00 srv-stor-01 iLO: Drive Bay 2 (Box 1) predictive failure, SMART threshold exceeded
+2026-11-23 05:31:17 srv-stor-01 iLO: Logical Drive 1 status changed to Degraded (RAID 5, 1 drive failed)
+2026-11-23 05:45:22 srv-stor-04 iLO: Smart Array Controller in Slot 3 cache battery charge low
+2026-11-23 06:02:11 srv-web-05 iLO: Network adapter port 2 link down (NIC in PCIe slot 1)
+2026-11-23 06:18:40 srv-web-06 iLO: Network adapter port 1 link up, 25Gbps
+2026-11-23 06:30:05 srv-blade-07 iLO: Power Supply 2 redundancy restored after replacement
+2026-11-23 07:00:59 srv-app-21 iLO: iLO self-test error: embedded flash/SD-CARD degraded
+2026-11-23 07:14:26 srv-app-22 iLO: Server power restored after unexpected power loss
+2026-11-23 07:20:13 srv-app-23 iLO: Login failure: invalid credentials from 10.20.4.17 (5 attempts)
+2026-11-23 07:55:48 srv-rack-15 iLO: Processor 2 internal error (IERR) detected
+2026-11-23 08:10:31 srv-rack-15 iLO: POST error 1792: drive array reports invalid array configuration
+2026-11-23 08:30:00 iLO: Event log cleared by user admin
+2026-11-23 08:45:17 srv-edge-03 iLO: Ambient temperature 38C, within normal range
+2026-11-23 09:02:44 srv-blade-08 iLO: Fan 5 removed
+2026-11-23 09:03:02 srv-blade-08 iLO: Fan 5 inserted, status OK
+hello how are you

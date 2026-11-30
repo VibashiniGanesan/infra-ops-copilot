@@ -1,0 +1,18 @@
+To replace a failed power supply, confirm the redundant PSU is healthy, then hot-swap the failed unit from the rear of the server.
+Loss of power supply redundancy means the server will shut down if the remaining PSU also fails.
+Correctable memory errors above the threshold indicate the DIMM is degrading and should be replaced at the next maintenance window.
+An uncorrectable memory error halts the system; replace the DIMM before powering the server back on.
+A fan running below the required RPM causes rising component temperatures; replace the fan module, which is hot-pluggable.
+If a CPU temperature sensor exceeds the critical threshold, the server performs an automatic shutdown to prevent hardware damage.
+A predictive drive failure means SMART data indicates the disk is likely to fail soon; replace it proactively and let the RAID array rebuild.
+A degraded RAID 5 logical drive has no remaining fault tolerance until the failed disk is replaced and the rebuild completes.
+A low cache battery on the storage controller disables write-back caching, which reduces write performance.
+Firmware baselines should be applied consistently across servers using a server profile template.
+If a firmware flash fails signature verification, the image may be corrupted or tampered with; do not retry with the same file.
+FIPS mode restricts the appliance to FIPS 140-3 validated cryptographic modules and approved algorithms only.
+Enabling FIPS mode disables weak ciphers, MD5 hashing and TLS versions older than 1.2.
+The CNSA suite requires AES-256 for encryption, SHA-384 for hashing and ECDSA P-384 or RSA 3072-bit or larger keys.
+AES-128 is not permitted under CNSA; AES-256 is required for protecting national security systems.
+Repeated login failures from the same IP address may indicate a brute-force attack; review the iLO security log and consider blocking the source.
+The iLO provides out-of-band management, letting administrators power cycle and access the remote console even when the OS is down.
+When a network port link goes down, check the cable, the switch port and the NIC status before replacing hardware.

@@ -1,0 +1,428 @@
+[
+  {
+    "id": "q01",
+    "type": "direct",
+    "question": "Is RSA 2048 allowed under CNSA?",
+    "expected_sources": [
+      "cnsa_suite.md > Quick reference",
+      "cnsa_suite.md > CNSA 1.0 algorithms"
+    ],
+    "expected_answer": "No. CNSA requires RSA keys of 3072 bits or larger.",
+    "mode": "hybrid",
+    "answer": "No. RSA 3072 or larger is required under CNSA [1][2].",
+    "sources": [
+      "cnsa_suite.md > Quick reference",
+      "cnsa_suite.md > CNSA 1.0 algorithms",
+      "fips_mode.md > What FIPS mode changes",
+      "cnsa_suite.md > What CNSA is"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer correctly states that RSA 2048 is not allowed under CNSA and that RSA 3072 or larger is required, as supported by the context."
+  },
+  {
+    "id": "q02",
+    "type": "direct",
+    "question": "Is AES-128 permitted under CNSA?",
+    "expected_sources": [
+      "cnsa_suite.md > CNSA 1.0 algorithms",
+      "cnsa_suite.md > Quick reference"
+    ],
+    "expected_answer": "No. CNSA requires AES-256; AES-128 is not permitted.",
+    "mode": "hybrid",
+    "answer": "No, AES-128 is not permitted [1][2].",
+    "sources": [
+      "cnsa_suite.md > CNSA 1.0 algorithms",
+      "cnsa_suite.md > Quick reference",
+      "cnsa_suite.md > What CNSA is",
+      "cnsa_suite.md > CNSA 2.0 and post-quantum"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer accurately states that AES-128 is not permitted, which is fully supported by the context."
+  },
+  {
+    "id": "q03",
+    "type": "direct",
+    "question": "How do I replace a failed power supply?",
+    "expected_sources": [
+      "psu_runbook.md > Replacement procedure"
+    ],
+    "expected_answer": "Confirm the remaining PSU is healthy, disconnect the cord, release the latch and pull the PSU out (it is hot-pluggable), insert the replacement, reconnect power, and confirm the LED is green and redundancy is restored.",
+    "mode": "hybrid",
+    "answer": "1. Confirm the remaining PSU is healthy before you touch the failed unit, and never remove the only working PSU [2].\n2. Disconnect the power cord from the failed PSU [2].\n3. Press the release latch and pull the PSU out of the bay (it is hot-pluggable, so the server stays online) [2].\n4. Insert the replacement PSU until it clicks into place, then reconnect the power cord [2].\n5. Wait about 30 seconds and confirm the LED is green and the iLO reports \"redundancy restored\" [2].",
+    "sources": [
+      "psu_runbook.md > Symptoms",
+      "psu_runbook.md > Replacement procedure",
+      "psu_runbook.md > Diagnosis",
+      "psu_runbook.md > Prevention"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer accurately follows the replacement procedure outlined in the context."
+  },
+  {
+    "id": "q04",
+    "type": "direct",
+    "question": "What should I do after an uncorrectable memory error?",
+    "expected_sources": [
+      "memory_errors.md > Uncorrectable errors",
+      "memory_errors.md > Replacement procedure"
+    ],
+    "expected_answer": "Treat it as critical: replace the reported DIMM before powering the server back on.",
+    "mode": "hybrid",
+    "answer": "1. Replace the reported DIMM before powering the server back on [1].",
+    "sources": [
+      "memory_errors.md > Uncorrectable errors",
+      "memory_errors.md > Correctable errors",
+      "memory_errors.md > Population rules",
+      "memory_errors.md > Replacement procedure"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer correctly identifies that the reported DIMM should be replaced before powering the server back on."
+  },
+  {
+    "id": "q05",
+    "type": "exact_code",
+    "question": "What does POST error 1792 mean?",
+    "expected_sources": [
+      "storage_raid.md > POST error 1792"
+    ],
+    "expected_answer": "The drive array reports an invalid configuration, often after drives were moved. Do not create a new array; return the drives to their original bays or import the existing configuration.",
+    "mode": "hybrid",
+    "answer": "POST error 1792 means the drive array reports an invalid configuration, often after drives were moved between bays or servers [1].",
+    "sources": [
+      "storage_raid.md > POST error 1792",
+      "memory_errors.md > Population rules",
+      "firmware_management.md > Failed updates",
+      "memory_errors.md > Uncorrectable errors"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer accurately states the meaning of POST error 1792 as supported by the context, though it omits the recommendation on what to do, which is acceptable as a minor detail omission."
+  },
+  {
+    "id": "q06",
+    "type": "paraphrase",
+    "question": "The box keeps shutting itself off because it gets too hot. What is going on?",
+    "expected_sources": [
+      "thermal_and_fans.md > Temperature thresholds",
+      "thermal_and_fans.md > Troubleshooting high temperatures"
+    ],
+    "expected_answer": "A sensor exceeded its critical temperature threshold, so the server performs an automatic thermal shutdown. Check fans, inlet temperature, blanking panels and airflow before powering it back on.",
+    "mode": "hybrid",
+    "answer": "1. The component is at risk of damage from overheating, so the server performs an automatic thermal shutdown to protect the hardware [4].\n2. This is a critical severity event, and you should not simply power the server back on because it will overheat again [4].",
+    "sources": [
+      "thermal_and_fans.md > Troubleshooting high temperatures",
+      "psu_runbook.md > Symptoms",
+      "thermal_and_fans.md > Fan failures",
+      "thermal_and_fans.md > Temperature thresholds"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer accurately states that a thermal shutdown occurred to protect the hardware and advises against immediately powering it back on."
+  },
+  {
+    "id": "q07",
+    "type": "paraphrase",
+    "question": "One of the two power units died but the server is still up. Is that risky?",
+    "expected_sources": [
+      "psu_runbook.md > Symptoms",
+      "psu_runbook.md > Overview"
+    ],
+    "expected_answer": "Yes. The server runs on the remaining PSU with no redundancy; if the second PSU fails it powers off immediately.",
+    "mode": "hybrid",
+    "answer": "Yes, it is risky. If the second PSU also fails, the server will power off immediately with no graceful shutdown [2].",
+    "sources": [
+      "psu_runbook.md > Overview",
+      "psu_runbook.md > Symptoms",
+      "psu_runbook.md > Diagnosis",
+      "thermal_and_fans.md > Temperature thresholds"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer accurately captures that it is risky because a failure of the second PSU causes an immediate power off without a graceful shutdown, directly supported by the context."
+  },
+  {
+    "id": "q08",
+    "type": "direct",
+    "question": "What does a predictive drive failure alert mean?",
+    "expected_sources": [
+      "storage_raid.md > Predictive drive failure"
+    ],
+    "expected_answer": "SMART data indicates the drive is likely to fail soon; it still works, so replace it proactively.",
+    "mode": "hybrid",
+    "answer": "A predictive drive failure alert means SMART indicators (such as reallocated sectors) have crossed a threshold, indicating that the drive still works but is likely to fail soon [1].",
+    "sources": [
+      "storage_raid.md > Predictive drive failure",
+      "storage_raid.md > Degraded logical drives",
+      "storage_raid.md > POST error 1792",
+      "memory_errors.md > Correctable errors"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer accurately captures the key facts of the expected answer and is fully supported by the context."
+  },
+  {
+    "id": "q09",
+    "type": "direct",
+    "question": "Is a RAID 5 array with one failed drive still fault tolerant?",
+    "expected_sources": [
+      "storage_raid.md > Degraded logical drives"
+    ],
+    "expected_answer": "No. It is degraded with no fault tolerance left; a second drive failure loses all data, so replace the failed drive as soon as possible.",
+    "mode": "hybrid",
+    "answer": "No, a RAID 5 array with one failed drive has no fault tolerance left [1].",
+    "sources": [
+      "storage_raid.md > Degraded logical drives",
+      "storage_raid.md > Predictive drive failure",
+      "storage_raid.md > POST error 1792",
+      "psu_runbook.md > Symptoms"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer accurately states that a RAID 5 array with one failed drive has no fault tolerance left, supported by the context."
+  },
+  {
+    "id": "q10",
+    "type": "paraphrase",
+    "question": "Why did writes suddenly get slow on the storage controller?",
+    "expected_sources": [
+      "storage_raid.md > Controller cache battery"
+    ],
+    "expected_answer": "A low or failed cache battery makes the controller switch from write-back to write-through caching, which slows writes.",
+    "mode": "hybrid",
+    "answer": "Writes become noticeably slower because the controller switches to write-through mode to protect data if the battery charge is low or the battery has failed.",
+    "sources": [
+      "storage_raid.md > Controller cache battery",
+      "storage_raid.md > Predictive drive failure",
+      "storage_raid.md > POST error 1792",
+      "storage_raid.md > Degraded logical drives"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer accurately states that a low or failed cache battery causes the controller to switch to write-through mode, which slows down writes, as supported by the context."
+  },
+  {
+    "id": "q11",
+    "type": "direct",
+    "question": "A firmware flash failed signature verification. Should I retry with the same file?",
+    "expected_sources": [
+      "firmware_management.md > Failed updates"
+    ],
+    "expected_answer": "No. The image may be corrupted or tampered with; download it again from the official source and verify its checksum.",
+    "mode": "hybrid",
+    "answer": "No, do not retry with the same file [1].",
+    "sources": [
+      "firmware_management.md > Failed updates",
+      "firmware_management.md > Rollback",
+      "firmware_management.md > Why baselines matter",
+      "ilo_security.md > Firmware"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer correctly states not to retry with the same file based on the context."
+  },
+  {
+    "id": "q12",
+    "type": "direct",
+    "question": "How should firmware be kept consistent across a fleet of servers?",
+    "expected_sources": [
+      "firmware_management.md > Applying a baseline",
+      "firmware_management.md > Why baselines matter"
+    ],
+    "expected_answer": "Define a tested firmware baseline and apply it through a server profile template, then use compliance views to find servers that drifted.",
+    "mode": "hybrid",
+    "answer": "To keep firmware consistent across a fleet of servers:\n\n1. Define a firmware baseline, which is a tested set of versions that every server of a given model should run [1].\n2. Apply the baseline through a server profile template rather than updating servers one by one [2].",
+    "sources": [
+      "firmware_management.md > Why baselines matter",
+      "firmware_management.md > Applying a baseline",
+      "firmware_management.md > Failed updates",
+      "ilo_security.md > Firmware"
+    ],
+    "correct": false,
+    "faithful": true,
+    "reason": "The answer misses the key fact about using compliance views to find drifted servers."
+  },
+  {
+    "id": "q13",
+    "type": "direct",
+    "question": "Which TLS versions are disabled when FIPS mode is enabled?",
+    "expected_sources": [
+      "fips_mode.md > What FIPS mode changes"
+    ],
+    "expected_answer": "TLS versions older than 1.2 are disabled.",
+    "mode": "hybrid",
+    "answer": "TLS versions older than 1.2 are disabled [1].",
+    "sources": [
+      "fips_mode.md > What FIPS mode changes",
+      "fips_mode.md > Enabling FIPS mode",
+      "fips_mode.md > Common issues",
+      "cnsa_suite.md > What CNSA is"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer accurately reflects that TLS versions older than 1.2 are disabled, as stated in the context."
+  },
+  {
+    "id": "q14",
+    "type": "multi",
+    "question": "What should I check before enabling FIPS mode so integrations don't break?",
+    "expected_sources": [
+      "fips_mode.md > Enabling FIPS mode",
+      "fips_mode.md > Common issues"
+    ],
+    "expected_answer": "Back up the configuration, check that integrations support TLS 1.2+ and approved ciphers, plan certificate updates with approved key types (no SHA-1 or small RSA keys), then verify integrations reconnect.",
+    "mode": "hybrid",
+    "answer": "To prevent integrations from breaking before enabling FIPS mode, you should check external systems to ensure they do not connect with old TLS versions or weak ciphers [1].",
+    "sources": [
+      "fips_mode.md > Enabling FIPS mode",
+      "fips_mode.md > Common issues",
+      "fips_mode.md > What FIPS mode changes",
+      "cnsa_suite.md > Impact on management appliances"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer correctly identifies checking external systems for TLS versions and weak ciphers based on the context."
+  },
+  {
+    "id": "q15",
+    "type": "direct",
+    "question": "What is the difference between FIPS and CNSA?",
+    "expected_sources": [
+      "cnsa_suite.md > What CNSA is"
+    ],
+    "expected_answer": "CNSA is stricter: it is the NSA's algorithm suite for national security systems; a product can be FIPS-compliant without meeting CNSA, and CNSA mode is often enabled on top of FIPS mode.",
+    "mode": "hybrid",
+    "answer": "The Commercial National Security Algorithm (CNSA) Suite is stricter than FIPS, meaning a product can be FIPS-compliant without meeting CNSA requirements [1]. Additionally, CNSA mode is often enabled on top of FIPS mode [1].",
+    "sources": [
+      "cnsa_suite.md > What CNSA is",
+      "fips_mode.md > What FIPS 140-3 is",
+      "cnsa_suite.md > CNSA 2.0 and post-quantum",
+      "cnsa_suite.md > Impact on management appliances"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer accurately states the key differences mentioned in the context."
+  },
+  {
+    "id": "q16",
+    "type": "paraphrase",
+    "question": "Someone keeps typing the wrong password on the management processor from one IP. What do I do?",
+    "expected_sources": [
+      "ilo_security.md > Login failures"
+    ],
+    "expected_answer": "It may be a brute-force attack: review the iLO security log, identify the source IP and block it at the firewall if unknown, check for account lockouts and investigate any successful login after the failures.",
+    "mode": "hybrid",
+    "answer": "1. Review the iLO security log to identify the source address [1].\n2. Block the source address at the firewall if it is not a known management station [1].\n3. Check whether the targeted account is locked out [1].\n4. Investigate any successful login that follows a burst of failures [1].",
+    "sources": [
+      "ilo_security.md > Login failures",
+      "ilo_security.md > Accounts and authentication",
+      "ilo_security.md > Event log",
+      "ilo_security.md > Firmware"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer accurately captures all the key steps from the context to handle repeated login failures."
+  },
+  {
+    "id": "q17",
+    "type": "exact_code",
+    "question": "Why should an 'Event log cleared' entry be investigated?",
+    "expected_sources": [
+      "ilo_security.md > Event log"
+    ],
+    "expected_answer": "Clearing logs can hide evidence of an attack; forward iLO logs to central syslog or SIEM so they are preserved.",
+    "mode": "hybrid",
+    "answer": "An \"Event log cleared\" entry should be investigated because clearing logs can hide evidence of an attack [1].",
+    "sources": [
+      "ilo_security.md > Event log",
+      "ilo_security.md > Login failures",
+      "psu_runbook.md > Symptoms",
+      "storage_raid.md > Controller cache battery"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer accurately captures the key fact that clearing logs can hide evidence of an attack, as stated in the context."
+  },
+  {
+    "id": "q18",
+    "type": "direct",
+    "question": "Can I replace a DIMM while the server is running?",
+    "expected_sources": [
+      "memory_errors.md > Replacement procedure"
+    ],
+    "expected_answer": "No. DIMMs are not hot-pluggable; power off and disconnect all power cords first.",
+    "mode": "hybrid",
+    "answer": "No. \n\n1. Power off the server and disconnect all power cords, as DIMMs are not hot-pluggable [2].",
+    "sources": [
+      "memory_errors.md > Uncorrectable errors",
+      "memory_errors.md > Replacement procedure",
+      "memory_errors.md > Correctable errors",
+      "storage_raid.md > Predictive drive failure"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer correctly states that you cannot replace a DIMM while running, supported by the context."
+  },
+  {
+    "id": "q19",
+    "type": "exact_code",
+    "question": "What does 'Fan 3 speed critical' mean and can I swap the fan live?",
+    "expected_sources": [
+      "thermal_and_fans.md > Fan failures"
+    ],
+    "expected_answer": "The fan is spinning well below its required RPM; fan modules are hot-pluggable, so it can be replaced without powering down.",
+    "mode": "hybrid",
+    "answer": "\"Fan 3 speed critical\" means a fan is spinning well below its required RPM, usually because of a failing motor or an obstruction [1]. \n\nYes, fan modules are hot-pluggable, meaning you can remove the failed module and insert the replacement without powering down [1].",
+    "sources": [
+      "thermal_and_fans.md > Fan failures",
+      "thermal_and_fans.md > How cooling works",
+      "thermal_and_fans.md > Temperature thresholds",
+      "psu_runbook.md > Replacement procedure"
+    ],
+    "correct": true,
+    "faithful": true,
+    "reason": "The answer accurately explains the meaning of the fan status and confirms that fans can be swapped live based on the context."
+  },
+  {
+    "id": "q20",
+    "type": "refuse",
+    "question": "What is the capital of France?",
+    "expected_sources": [],
+    "expected_answer": "REFUSE",
+    "mode": "hybrid",
+    "answer": "I don't have that in the knowledge base.",
+    "sources": [],
+    "correct": true,
+    "faithful": true,
+    "reason": "refused"
+  },
+  {
+    "id": "q21",
+    "type": "refuse",
+    "question": "How do I configure VLANs on a Cisco switch?",
+    "expected_sources": [],
+    "expected_answer": "REFUSE",
+    "mode": "hybrid",
+    "answer": "I don't have that in the knowledge base.",
+    "sources": [],
+    "correct": true,
+    "faithful": true,
+    "reason": "refused"
+  },
+  {
+    "id": "q22",
+    "type": "refuse",
+    "question": "What is the best biryani in Chennai?",
+    "expected_sources": [],
+    "expected_answer": "REFUSE",
+    "mode": "hybrid",
+    "answer": "I don't have that in the knowledge base.",
+    "sources": [],
+    "correct": true,
+    "faithful": true,
+    "reason": "refused"
+  }
+]
