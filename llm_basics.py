@@ -1,5 +1,5 @@
 """
-Day 1 — LLM fundamentals for the Infra Ops Copilot.
+LLM fundamentals for the Infra Ops Copilot: calls, structured output, tools, async, embeddings.
 
 Setup:
     python -m venv .venv && source .venv/bin/activate     (Windows: .venv\\Scripts\\activate)
@@ -7,13 +7,13 @@ Setup:
     echo "OPENAI_API_KEY=sk-..." > .env
 
 Run one section at a time:
-    python day1_llm_basics.py basic
-    python day1_llm_basics.py structured             (reads sample_logs.txt)
-    python day1_llm_basics.py tools
-    python day1_llm_basics.py stream
-    python day1_llm_basics.py async
-    python day1_llm_basics.py embed
-    python day1_llm_basics.py cli        <- the Day 1 deliverable
+    python llm_basics.py basic
+    python llm_basics.py structured             (reads sample_logs.txt)
+    python llm_basics.py tools
+    python llm_basics.py stream
+    python llm_basics.py async
+    python llm_basics.py embed
+    python llm_basics.py cli        <- combined assistant
 """
 
 import asyncio
@@ -36,7 +36,7 @@ client = OpenAI(timeout=30, max_retries=1)           # fail fast instead of a 10
 aclient = AsyncOpenAI(timeout=30, max_retries=1)
 
 
-# ---------------------------------------------------------------- Hour 1–2
+# ---------------------------------------------------------------- Basic calls and prompting
 def basic():
     """Roles, temperature, token usage. Try temperature 0 vs 1.2 and compare."""
     resp = client.chat.completions.create(
@@ -52,7 +52,7 @@ def basic():
     print(f"\n[tokens] prompt={u.prompt_tokens} completion={u.completion_tokens} total={u.total_tokens}")
 
 
-# ---------------------------------------------------------------- Hour 3
+# ---------------------------------------------------------------- Structured output
 SYSTEM_PROMPT = (
     "Extract an incident from the log line. Reply ONLY with JSON matching this schema: "
     f"{json.dumps(Incident.model_json_schema())}\n{PROMPT_RULES}"
@@ -101,8 +101,8 @@ def structured_all(path: str = LOG_FILE):
     print(f"\nValid JSON: {valid}/{len(lines)}  (now check each result by hand for correctness)")
 
 
-# ---------------------------------------------------------------- Hour 4
-# Mock infra API — on Day 4 the LangGraph agent will call these same functions.
+# ---------------------------------------------------------------- Tool calling
+# Mock infra API — the LangGraph agent (agent_graph.py) uses the same tools.
 FAKE_FLEET = {
     "srv-blade-07": {"health": "degraded", "firmware": "2.81", "issue": "PSU 2 failed"},
     "srv-blade-12": {"health": "ok", "firmware": "2.95", "issue": None},
@@ -168,7 +168,7 @@ def tools():
             print(f"  [api error] {e}")
 
 
-# ---------------------------------------------------------------- Hour 5a
+# ---------------------------------------------------------------- Streaming
 def stream():
     s = client.chat.completions.create(
         model=MODEL, stream=True,
@@ -180,7 +180,7 @@ def stream():
     print()
 
 
-# ---------------------------------------------------------------- Hour 5b
+# ---------------------------------------------------------------- Async with rate limiting
 async def classify(log: str, sem: asyncio.Semaphore, retries: int = 3) -> str:
     async with sem:                                   # limit concurrency -> respect rate limits
         for attempt in range(retries):
@@ -208,7 +208,7 @@ async def run_async(path: str = LOG_FILE, concurrency: int = 3):
     print(f"\n{len(logs)} calls in {time.perf_counter() - t:.1f}s with concurrency={concurrency}")
 
 
-# ---------------------------------------------------------------- Hour 6
+# ---------------------------------------------------------------- Embeddings
 DOCS_FILE = os.getenv("DOCS_FILE", "sample_docs.txt")
 
 
@@ -243,9 +243,9 @@ def embed_demo(k: int = 3):
             print(f"  {scores[i]:.3f}  {docs[i]}")
 
 
-# ---------------------------------------------------------------- Hour 7: deliverable
+# ---------------------------------------------------------------- Combined CLI
 def cli():
-    print("Infra Ops Assistant (Day 1). Paste a log line, or ask about srv-blade-07/12. 'q' to quit.")
+    print("Infra Ops Assistant. Paste a log line, or ask about srv-blade-07/12. 'q' to quit.")
     while (q := input("\n> ").strip()).lower() != "q":
         if "iLO:" in q:
             structured(q)
@@ -254,7 +254,7 @@ def cli():
 
 
 if __name__ == "__main__":
-    # optional 2nd argument = a different log file, e.g.  python day1_llm_basics.py structured my_logs.txt
+    # optional 2nd argument = a different log file, e.g.  python llm_basics.py structured my_logs.txt
     log_path = sys.argv[2] if len(sys.argv) > 2 else LOG_FILE
     sections = {"basic": basic, "structured": lambda: structured_all(log_path), "tools": tools,
                 "stream": stream, "async": lambda: asyncio.run(run_async(log_path, int(os.getenv("CONCURRENCY", "3")))), "embed": embed_demo, "cli": cli}

@@ -1,15 +1,15 @@
 """
-Day 2 — RAG (Retrieval-Augmented Generation) from scratch.
+RAG (Retrieval-Augmented Generation) from scratch.
 
 Pipeline:
     INGEST (once):   docs/*.md -> chunks -> embeddings -> index/ (saved to disk)
     QUERY (always):  question -> embed -> top-k similar chunks -> prompt with context -> LLM -> cited answer
 
 Commands:
-    python day2_rag.py ingest     build the index from docs/
-    python day2_rag.py chunks     inspect how the docs were split
-    python day2_rag.py search     retrieval only: see which chunks a question finds
-    python day2_rag.py ask        full RAG: cited answers to your questions
+    python rag.py ingest     build the index from docs/
+    python rag.py chunks     inspect how the docs were split
+    python rag.py search     retrieval only: see which chunks a question finds
+    python rag.py ask        full RAG: cited answers to your questions
 
 No extra installs: the "vector database" is a numpy matrix + a JSON file.
 """
@@ -94,7 +94,7 @@ def ingest():
 def load_index() -> tuple[list[dict], np.ndarray]:
     meta_path, vec_path = INDEX_DIR / "chunks.json", INDEX_DIR / "vectors.npy"
     if not meta_path.exists() or not vec_path.exists():
-        sys.exit("No index found. Run:  python day2_rag.py ingest")
+        sys.exit("No index found. Run:  python rag.py ingest")
     meta = json.loads(meta_path.read_text())
     if meta["embed_model"] != EMBED_MODEL:            # vectors from different models are NOT comparable
         sys.exit(f"Index built with {meta['embed_model']} but EMBED_MODEL is {EMBED_MODEL}. Re-run ingest.")

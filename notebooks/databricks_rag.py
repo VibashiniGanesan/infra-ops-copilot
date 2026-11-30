@@ -1,12 +1,12 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Day 5 (v2) — Infra Ops Copilot on Databricks
+# MAGIC # Infra Ops Copilot on Databricks
 # MAGIC
-# MAGIC **Why v2:** Databricks moved its hosted models to **Unity AI Gateway**, and gateway embedding models
+# MAGIC **Why this design:** Databricks moved its hosted models to **Unity AI Gateway**, and gateway embedding models
 # MAGIC are not yet supported for Vector Search managed embeddings. So this version computes embeddings
 # MAGIC **inside the notebook** with an open-source model and stores them in **Delta**.
 # MAGIC
-# MAGIC | Day 2–3 (laptop) | Day 5 v2 (Databricks) |
+# MAGIC | Local version | Databricks version |
 # MAGIC |---|---|
 # MAGIC | `docs/*.md` on disk | Files in a **Unity Catalog Volume** |
 # MAGIC | `chunks.json` + `vectors.npy` | ONE **Delta table**: text + metadata + embedding column (versioned, governed) |
@@ -120,7 +120,7 @@ display(spark.table(CHUNKS_TABLE).drop("embedding"))
 
 # COMMAND ----------
 
-# MAGIC %md ## 2. Load the index from Delta + hybrid search (Day 3 code)
+# MAGIC %md ## 2. Load the index from Delta + hybrid search (same code as hybrid.py)
 
 # COMMAND ----------
 

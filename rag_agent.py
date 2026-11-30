@@ -1,17 +1,17 @@
 """
-Day 2, Hour 7 — Agentic RAG: the agent decides when to search the docs.
+Agentic RAG: the agent decides when to search the docs.
 
     question ──► agent (LLM + tools + memory)
                    ├── list_degraded_servers / get_server_health / get_latest_firmware   (live data)
-                   └── search_docs ──► day2_rag.retrieve() over index/                     (documents)
+                   └── search_docs ──► rag.retrieve() over index/                     (documents)
 
-Run:  python day2_agent.py        (run `python day2_rag.py ingest` first)
+Run:  python rag_agent.py        (run `python rag.py ingest` first)
 """
 
 import json
 import time
 
-from day2_rag import TOP_K, load_index, retrieve
+from rag import TOP_K, load_index, retrieve
 from llm import MODEL, client
 
 # ---------------------------------------------------------------- live-data tools (mock fleet API)

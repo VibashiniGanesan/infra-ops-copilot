@@ -1,21 +1,21 @@
 """
-Day 4 — The Infra Ops agent rebuilt as a LangGraph state machine.
+The Infra Ops agent rebuilt as a LangGraph state machine.
 
     START ─► agent ──(route)──► tools ─────────► agent  (loop)
                      ├──────► approval ─► tools ─► agent   (write action: a human must approve)
                      ├──────► give_up ─► END               (step limit reached)
                      └──────► END                          (final answer)
 
-What LangGraph adds over the Day 2 while-loop:
+What LangGraph adds over the plain while-loop in rag_agent.py:
   * explicit, typed STATE shared by every node
   * NODES (functions) + EDGES (who runs next), incl. CONDITIONAL routing
   * a CHECKPOINTER: memory per conversation thread, and the ability to PAUSE (interrupt) and RESUME
   * the graph can be drawn, inspected and tested node by node
 
 Install once:   pip install langgraph
-Run:            python day4_langgraph.py          (chat)
-                python day4_langgraph.py graph    (print the graph as Mermaid; paste into mermaid.live)
-Needs in this folder: llm.py, day2_rag.py, hybrid.py, docs/ + index/ (python day2_rag.py ingest), .env
+Run:            python agent_graph.py          (chat)
+                python agent_graph.py graph    (print the graph as Mermaid; paste into mermaid.live)
+Needs in this folder: llm.py, rag.py, hybrid.py, docs/ + index/ (python rag.py ingest), .env
 """
 
 import json
@@ -24,11 +24,11 @@ import sys
 import uuid
 from typing import Annotated, Optional, TypedDict
 
-from day2_rag import MIN_SCORE, TOP_K, load_index
+from rag import MIN_SCORE, TOP_K, load_index
 from hybrid import Retriever
 from llm import chat
 
-# =============================================================== TOOLS (same mock fleet as Day 2)
+# =============================================================== TOOLS (mock fleet API)
 FAKE_FLEET = {
     "srv-blade-07": {"health": "degraded", "firmware": "2.81", "issue": "Power Supply 2 failed, redundancy lost"},
     "srv-blade-12": {"health": "ok", "firmware": "2.95", "issue": None},
@@ -36,7 +36,7 @@ FAKE_FLEET = {
     "srv-stor-01": {"health": "degraded", "firmware": "2.90", "issue": "Logical drive 1 degraded, RAID 5, 1 drive failed"},
 }
 LATEST_FIRMWARE = "2.95"
-RETRIEVER = Retriever(*load_index())                  # Day 3 hybrid search over the Day 2 index
+RETRIEVER = Retriever(*load_index())                  # hybrid search over the RAG index
 
 
 def get_server_health(server: str) -> dict:
