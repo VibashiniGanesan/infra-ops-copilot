@@ -1,11 +1,11 @@
 """
-Day 3 — Measure RAG quality, then improve it with hybrid search.
+Measure RAG quality and compare vector, BM25 and hybrid search.
 
-    python day3_eval.py retrieval            hit rate + MRR for vector vs BM25 vs hybrid (1 embedding call)
-    python day3_eval.py answers hybrid       generate answers + LLM-as-judge scores (about 2 LLM calls per question)
-    python day3_eval.py compare              type a question, see how each search mode ranks it
+    python evaluate.py retrieval            hit rate + MRR for vector vs BM25 vs hybrid (1 embedding call)
+    python evaluate.py answers hybrid       generate answers + LLM-as-judge scores (about 2 LLM calls per question)
+    python evaluate.py compare              type a question, see how each search mode ranks it
 
-Needs the Day 2 index:  python day2_rag.py ingest
+Needs the index:  python rag.py ingest
 """
 
 import json
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from day2_rag import RAG_SYSTEM, TOP_K, MIN_SCORE, build_prompt, load_index
+from rag import RAG_SYSTEM, TOP_K, MIN_SCORE, build_prompt, load_index
 from hybrid import Retriever
 from llm import chat, embed, normalize
 

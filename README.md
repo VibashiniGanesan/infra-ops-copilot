@@ -48,12 +48,12 @@ flowchart LR
 | Layer | Implementation | File |
 |---|---|---|
 | LLM client | OpenAI-compatible (Gemini / OpenAI / Ollama via `.env`), retries with backoff on 429/5xx, fail-fast timeouts | `llm.py` |
-| Structured output | JSON mode + Pydantic schemas with `Literal` enums | `validate.py`, `day1_llm_basics.py` |
-| RAG | Heading-aware chunking with overlap and contextual headers, normalized vector index, relevance threshold, citation-enforced prompts with a fixed refusal | `day2_rag.py` |
+| Structured output | JSON mode + Pydantic schemas with `Literal` enums | `validate.py`, `llm_basics.py` |
+| RAG | Heading-aware chunking with overlap and contextual headers, normalized vector index, relevance threshold, citation-enforced prompts with a fixed refusal | `rag.py` |
 | Hybrid search | BM25 from scratch + Reciprocal Rank Fusion; gate on cosine OR strong keyword match | `hybrid.py` |
-| Evaluation | Hit rate, MRR, refusal accuracy, LLM-as-judge correctness and faithfulness | `day3_eval.py`, `eval_set.json` |
-| Agent | LangGraph: typed state, conditional routing, step limit, `interrupt()` approval for write actions, checkpointed memory | `day4_langgraph.py` |
-| Lakehouse | Delta table as vector store, Unity Catalog, MLflow tracing and experiment runs | `notebooks/day5_databricks.py` |
+| Evaluation | Hit rate, MRR, refusal accuracy, LLM-as-judge correctness and faithfulness | `evaluate.py`, `eval_set.json` |
+| Agent | LangGraph: typed state, conditional routing, step limit, `interrupt()` approval for write actions, checkpointed memory | `agent_graph.py` |
+| Lakehouse | Delta table as vector store, Unity Catalog, MLflow tracing and experiment runs | `notebooks/databricks_rag.py` |
 | Serving | FastAPI: async approval endpoint, input/output guardrails (injection filter, PII/secret redaction), rate limiting, request IDs, JSON logs, p50/p95 latency, token and cost metrics | `app.py`, `guardrails.py`, `observability.py` |
 | Packaging | Python 3.12 slim, cached dependency layer, non-root user, health check, secrets at runtime | `Dockerfile` |
 
@@ -63,9 +63,9 @@ flowchart LR
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env            # add your key and model names
-python day2_rag.py ingest       # build the index from docs/
-python day3_eval.py retrieval   # evaluate retrieval
-python day4_langgraph.py        # chat with the agent in the terminal
+python rag.py ingest       # build the index from docs/
+python evaluate.py retrieval   # evaluate retrieval
+python agent_graph.py        # chat with the agent in the terminal
 uvicorn app:app --reload        # API: open http://127.0.0.1:8000/docs
 ```
 
