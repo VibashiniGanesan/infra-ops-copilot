@@ -5,3 +5,4 @@ numpy
 langgraph
 fastapi
 uvicorn[standard]
+mcp
