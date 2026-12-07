@@ -43,6 +43,36 @@ flowchart LR
 
 **Agent graph:** `agent → (route) → tools | approval → tools | give_up | END`, with a checkpointer for per-thread memory and pause/resume.
 
+## Use it from any AI assistant (MCP server)
+
+`mcp_server.py` exposes the copilot over the **Model Context Protocol**, so MCP clients such as Claude Desktop, Claude Code or VS Code can use it directly. The client's model does the reasoning; this server provides:
+
+| Type | Name | Notes |
+|---|---|---|
+| Tools | `list_degraded_servers`, `get_server_health`, `get_latest_firmware`, `search_docs` | Marked read-only |
+| Tool | `update_firmware` | Marked destructive; returns a preview unless called with `confirm=true` |
+| Resource | `runbook://{name}` | Any runbook in `docs/`, e.g. `runbook://psu_runbook` |
+| Prompt | `troubleshoot_server` | A ready-made troubleshooting workflow |
+
+```bash
+python test_mcp_client.py            # end-to-end test over stdio, no client app needed
+python test_mcp_client.py --search   # also exercises search_docs (needs your .env key)
+python mcp_server.py http            # streamable HTTP transport at http://127.0.0.1:8000/mcp
+```
+
+Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "infra-ops-copilot": {
+      "command": "/absolute/path/to/infra-ops-copilot/.venv/bin/python",
+      "args": ["/absolute/path/to/infra-ops-copilot/mcp_server.py"]
+    }
+  }
+}
+```
+
 ## What's inside
 
 | Layer | Implementation | File |
@@ -55,6 +85,7 @@ flowchart LR
 | Agent | LangGraph: typed state, conditional routing, step limit, `interrupt()` approval for write actions, checkpointed memory | `agent_graph.py` |
 | Lakehouse | Delta table as vector store, Unity Catalog, MLflow tracing and experiment runs | `notebooks/databricks_rag.py` |
 | Serving | FastAPI: async approval endpoint, input/output guardrails (injection filter, PII/secret redaction), rate limiting, request IDs, JSON logs, p50/p95 latency, token and cost metrics | `app.py`, `guardrails.py`, `observability.py` |
+| MCP server | Tools with read-only/destructive annotations, two-step confirmation for writes, runbook resources, a prompt template; stdio and streamable HTTP | `mcp_server.py`, `test_mcp_client.py` |
 | Packaging | Python 3.12 slim, cached dependency layer, non-root user, health check, secrets at runtime | `Dockerfile` |
 
 ## Run it
