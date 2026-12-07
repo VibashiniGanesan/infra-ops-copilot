@@ -1,5 +1,5 @@
 """
-Day 6 — Infra Ops Copilot as a production-style web API (FastAPI).
+Infra Ops Copilot as a production-style web API (FastAPI).
 
     POST /chat      {"message": "...", "thread_id": optional}   -> answer, or "approval_required"
     POST /approve   {"thread_id": "...", "approve": true|false}  -> resumes the paused graph
@@ -20,7 +20,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-import day4_langgraph as agent
+import agent_graph as agent
 from guardrails import check_input, check_output
 from observability import Metrics, RateLimiter
 
